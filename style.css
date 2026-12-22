@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden;
+  background: linear-gradient(135deg,#fffaf3 0%,#fce9ee 52%,#fff5ef 100%);
+  color: #87586a; font-family: Georgia,serif;
+}
+.container {
+  min-height: 100vh; display:flex; align-items:center; justify-content:center;
+  padding: 32px 16px; text-align:center; position:relative; z-index:2;
+}
+.panel { width:100%; max-width:760px; animation:fadeIn 1s ease both; }
+.hidden { display:none !important; }
+.flower-mark { color:#dfa5b6; font-size:66px; animation:float 3s ease-in-out infinite; }
+.eyebrow { color:#b77d91; font-size:12px; letter-spacing:5px; margin:20px 0; }
+h1 { color:#c27e97; font-size:clamp(54px,11vw,90px); font-weight:normal; margin:14px 0; }
+h1 span { color:#e6a7b9; }
+h2 { font-size:clamp(27px,6vw,40px); font-weight:normal; margin:12px 0; }
+.intro { max-width:440px; margin:22px auto 34px; font-size:19px; line-height:1.8; }
+button {
+  border:0; border-radius:40px; padding:16px 30px; color:white;
+  background:#d996ac; font:16px Georgia,serif; cursor:pointer;
+  box-shadow:0 8px 25px #d996ac55; transition:transform .25s,background .25s;
+}
+button:hover { transform:translateY(-3px); background:#c77f99; }
+button:focus-visible { outline:3px solid #9f6179; outline-offset:4px; }
+.hint { color:#b58b98; font-size:13px; margin-top:24px; }
+.flower-field { height:330px; max-width:570px; margin:20px auto; position:relative; }
+.flower {
+  position:absolute; left:50%; top:50%; width:88px; height:88px;
+  opacity:0; transform:translate(-50%,-50%) scale(0);
+  animation:bloom 1.5s ease forwards;
+}
+.flower-one {--x:-180px;--y:-65px;animation-delay:.2s}
+.flower-two {--x:0px;--y:-115px;animation-delay:.5s}
+.flower-three {--x:180px;--y:-65px;animation-delay:.8s}
+.flower-four {--x:-150px;--y:100px;animation-delay:1.1s}
+.flower-five {--x:150px;--y:100px;animation-delay:1.4s}
+.flower-six {--x:-5px;--y:35px;animation-delay:1.7s}
+.flower-seven {--x:0px;--y:-5px;animation-delay:2s}
+.flower::before {
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:radial-gradient(ellipse at center,#fff 0%,#fff 48%,#f5e3df 100%);
+  clip-path:polygon(50% 0%,62% 32%,90% 12%,74% 43%,100% 50%,74% 59%,90% 88%,61% 70%,50% 100%,39% 70%,10% 88%,26% 59%,0% 50%,26% 41%,10% 12%,39% 32%);
+  filter:drop-shadow(0 3px 5px #e5b8c755);
+}
+.flower i { position:absolute; z-index:2; width:16px; height:16px; border-radius:50%; background:#f5d38c; left:50%; top:50%; transform:translate(-50%,-50%); }
+.garden-caption { font-size:17px; margin:18px 0 25px; }
+.love .heart { color:#d98ba5; font-size:85px; animation:beat 1.5s infinite; }
+.love h1 { font-size:clamp(46px,10vw,82px); letter-spacing:3px; }
+.love h2 { color:#bd8297; }
+.message-card {
+  max-width:490px; margin:28px auto; padding:26px; border-radius:22px;
+  background:#ffffffbb; border:1px solid #f0cbd6; font-size:20px; line-height:1.8;
+  box-shadow:0 8px 30px #c78da322;
+}
+.ending { max-width:460px; margin:20px auto; font-size:16px; line-height:2; }
+.final-flower { margin:12px; }
+.petal { position:fixed; top:-30px; z-index:1; color:#e3a1b6; pointer-events:none; animation:fall linear forwards; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes float { 50%{transform:translateY(-13px)} }
+@keyframes beat { 50%{transform:scale(1.14)} }
+@keyframes bloom {
+  0% { opacity:0; transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(0) rotate(-45deg); }
+  70% { opacity:1; transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.15) rotate(8deg); }
+  100% { opacity:1; transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(0); }
+}
+@keyframes fall { to{transform:translateY(110vh) rotate(360deg);opacity:0} }
+@media(max-width:600px) {
+  .flower-field { transform:scale(.72); transform-origin:center; margin:-20px auto; }
+  .intro { font-size:17px; }
+  .message-card { padding:20px; font-size:17px; }
+  .eyebrow { letter-spacing:3px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
